@@ -19,8 +19,18 @@ ENTRY_TEXT = (
 OUTPUT_PATH = "/output/entry.txt"
 
 
+def validate_entry(text: str) -> str:
+    if not text.strip():
+        raise ValueError("entry is empty or only whitespace")
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(
+            "entry length %d is outside the 1-1000 character gate" % len(text)
+        )
+    return text
+
+
 def main() -> None:
-    text = ENTRY_TEXT
+    text = validate_entry(ENTRY_TEXT)
     if not 1 <= len(text) <= 1000:
         raise SystemExit(
             "entry length %d is outside the 1-1000 character gate" % len(text)
